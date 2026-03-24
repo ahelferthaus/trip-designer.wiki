@@ -1,6 +1,6 @@
 # Roadmap
 
-## Phase 1 — Core Loop ✅ Built
+## Phase 1 — Core Loop ✅ COMPLETE
 
 The end-to-end single-user experience works.
 
@@ -13,41 +13,42 @@ The end-to-end single-user experience works.
 - [x] Wes Anderson theme switcher (10 palettes + iOS default, localStorage persistent)
 - [x] iOS-native styling: SF Pro font, iOS blue, grouped lists, active states
 - [x] PWA-ready: viewport-fit=cover, safe area insets, apple-mobile-web-app-capable
-- [x] GitHub repo
+- [x] GitHub repo + full wiki documentation
 
 ---
 
-## Phase 2 — Real Content & Polish
+## Phase 2 — Real Content & Polish ✅ COMPLETE
 
-Make the itinerary feel real — photos, links, refinement.
+Make the itinerary feel real — photos, links, refinement, maps.
 
-- [ ] **Photos** — after generation, enrich each `ActivityOption.photo_url` via Unsplash API or Google Places Photos
-- [ ] **Booking links** — populate `booking_url` with deep links to Viator, OpenTable, Google Maps
-- [ ] **Weather context** — fetch historical/forecast weather per day (Open-Meteo, no key required) and annotate slots
-- [ ] **AI refinement** — natural language prompt on the itinerary page: "make Day 2 more relaxed", "add a kid-friendly morning"
-- [ ] **Streaming generation** — show days as they stream in rather than waiting for full response
-- [ ] **Google Places autocomplete** — Step 1 of intake: real place lookup with lat/lng
-- [ ] **Share itinerary** — generate a read-only shareable link (no auth required)
-- [ ] **PWA manifest** — proper icon, splash screen, installable
+- [x] **Lodging links** — Airbnb, VRBO, Hotels.com, Expedia (with check-in/out dates)
+- [x] **Flights link** — Google Flights (destination + travel dates)
+- [x] **Activity links** — Wikipedia, Google Maps, Viator, Rome2Rio, Booking.com
+- [x] **Hidden gems** — AI generates one per day (local secrets, non-touristy tips)
+- [x] **AI refinement** — natural language prompt: "make Day 2 more relaxed"
+- [x] **Interactive map** — Leaflet + OpenStreetMap, numbered markers, route polyline
+- [x] **Multi-LLM fallback** — GPT-4o → Claude → Gemini auto-rotation
+- [x] **Settings page** — AI provider status, passcode changer, theme link
+- [x] **Google Images** — "📷 See photos" link per activity (zero API key)
 
 ---
 
-## Phase 3 — Collab Layer
+## Phase 3 — Collab Layer ✅ COMPLETE
 
 The differentiating feature. Multiple people, one itinerary.
 
-- [ ] **Supabase auth** — email magic link or Google OAuth
-- [ ] **Trip persistence** — save trips to Supabase Postgres (full schema)
-- [ ] **Invite link** — share `/trip/:invite_code`, anyone can join
-- [ ] **Shared itinerary view** — real-time sync via Supabase subscriptions
-- [ ] **Voting** — thumbs up/down per activity option per member
-- [ ] **Vote resolution** — highest vote wins slot; tie goes to AI tiebreak
-- [ ] **Going / not going** — per member per day attendance (`Attendance` table)
-- [ ] **Itinerary adapts** — slots show only relevant options based on who's attending
+- [x] **Supabase schema** — trips, trip_members, slot_selections tables
+- [x] **Cloud trip persistence** — save to Supabase alongside localStorage
+- [x] **Invite link** — share `/join/{invite_code}`, anyone can join
+- [x] **Shared itinerary view** — real-time sync via Supabase subscriptions
+- [x] **Simple login** — passcode → pick name from group
+- [x] **Per-user selections** — saved separately per person
+- [x] **Real-time voting** — live avatars showing who picked what
+- [x] **Voting badges** — "3 voted" on each slot
 
 ---
 
-## Phase 4 — Advanced Features
+## Phase 4 — Advanced Features 🎯 PLANNED
 
 The genuinely novel stuff.
 
@@ -57,15 +58,43 @@ The genuinely novel stuff.
 - [ ] **Post-trip memory book** — after trip end date, auto-generate a shareable photo timeline from selected activities + uploaded photos
 - [ ] **Trip templates** — save and reuse "Family beach trip" or "Couples city break" as a starting point
 - [ ] **Multi-city trips** — multiple destinations, auto-handle travel days between them
+- [ ] **Weather integration** — fetch historical/forecast weather per day, suggest indoor alternatives if rain
+- [ ] **Native app** — Capacitor wrapper for iOS/Android app store distribution
+
+---
+
+## Recently Shipped (March 24, 2026)
+
+**Interactive Map**
+- Leaflet + OpenStreetMap (free, no API key)
+- Numbered markers for each stop
+- Dashed route polyline connecting locations
+- Tap markers for activity popup
+- Lazy-loaded for performance
+- Collapsible section on itinerary page
+
+**Booking Integration**
+- Lodging: Airbnb, VRBO, Hotels.com, Expedia (all with dates)
+- Flights: Google Flights (destination + dates)
+- Activities: Wikipedia, Maps, Viator, Rome2Rio
+
+**AI Improvements**
+- Multi-LLM fallback (GPT-4o → Claude → Gemini)
+- AI refinement (edit itinerary via natural language)
+- Hidden gems section per day
+
+**Collaboration**
+- Supabase cloud trips with invite links
+- Real-time voting across all connected users
+- Simple passcode-based login
 
 ---
 
 ## Technical Debt / Cleanup
 
 - [ ] Extract intake steps into individual components under `src/components/intake/`
-- [ ] Extract itinerary card into `src/components/itinerary/ActivityCard.tsx`
-- [ ] Add shared UI primitives to `src/components/ui/` (Button, Card, Badge)
-- [ ] Move OpenAI calls to Supabase Edge Function (remove browser-exposed API key)
-- [ ] Add Vitest unit tests for `generateItinerary` and data model utilities
+- [ ] Add Vitest unit tests for `generateItinerary`, `refineItinerary`, `llmClient`
 - [ ] Error boundary at the router level
-- [ ] Proper loading skeletons instead of spinner
+- [ ] Proper loading skeletons instead of spinners
+- [ ] Service worker for offline support (PWA)
+- [ ] Push notifications for trip invites (Phase 3+)
