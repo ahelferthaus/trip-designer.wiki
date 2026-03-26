@@ -121,3 +121,25 @@
 - Order physical photo books from within the app
 - AI-generated narration for trip videos (text-to-speech)
 - Direct sharing to Instagram Reels / TikTok
+
+## UI/UX Direction
+
+**Target aesthetic: Polarsteps** — clean, photo-forward, spacious, travel-focused.
+
+Principles:
+- Generous white space, subtle shadows
+- Typography hierarchy over emoji
+- Accent color used sparingly (CTAs and highlights)
+- Photo-forward trip cards on Explore and Profile
+- Professional, not gamified (gamification exists in backend, shown minimally)
+
+Gamification components (streaks, XP, badges, daily rewards) are built and available in `src/components/gamification/` and `src/store/gamificationStore.ts` but intentionally not prominent in the UI. They can be surfaced later in a dedicated "Achievements" page or subtle profile badge display.
+
+### Snapchat Integration (Exploring)
+Potential integration points:
+- **Snap Kit Creative**: Share trip cards/stories to Snapchat
+- **Snap Kit Login**: OAuth sign-in with Snapchat
+- **Bitmoji Kit**: Use Bitmoji as avatar option
+- **Snap Map**: Share trip locations to Snap Map
+
+These require Snap Kit developer registration and approval. Planned for a future phase.
