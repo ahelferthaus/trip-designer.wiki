@@ -2,21 +2,29 @@
 
 **TripDesigner** is an AI-powered, collaborative trip planning web app built as a mobile-first Progressive Web App (PWA).
 
-You describe your trip — destination, dates, group, budget, vibe — and the app generates a complete day-by-day itinerary using GPT-4o. Each day has morning, afternoon, and evening slots with 2 options each. You pick the ones you want. Your whole group can join, vote on activities, and split itineraries for days when people are doing different things.
+You describe your trip — destination, dates, group, budget, vibe — and the app generates a complete day-by-day itinerary using GPT-4o. Each day has morning, afternoon, and evening slots with 2-3 options each. Your group joins via link, votes on favorites, writes in their own suggestions, books confirmed plans, and shares memorable moments — all synced in real-time.
 
 ---
 
 ## What's New (March 2026)
 
-🗺️ **Interactive Map** — Leaflet-powered map with numbered markers and route polyline connecting all your stops
+👤 **User Profiles** — Sign up for persistent trips across devices. Initials or emoji avatars.
 
-🏨 **Lodging & Flights** — Deep links to Airbnb, VRBO, Hotels.com, Expedia, and Google Flights with your dates pre-filled
+☁️ **Persistent Trips** — Trips tied to your account. Sign out, switch devices, trips are still there.
 
-🧠 **AI Refinement** — Edit your itinerary with natural language: "make Day 2 more relaxed"
+👥 **Travel Partner Presets** — Save frequent companions + named groups. Load into intake with one tap.
 
-🎨 **10 Themes** — Choose your adventure color from Wes Anderson film palettes
+📧 **Email Invitations** — Invite by email with token-based auto-accept.
 
-☁️ **Real-Time Collaboration** — Share via invite link, vote together, see live updates
+✍️ **Write-in Options** — Add your own activity or restaurant to any slot. Persisted + shared with all members.
+
+✅ **Booking** — Mark options as "Booked". Only booked items show on the Full Trip view.
+
+⭐ **Most Memorable Moment** — Each person shares their trip highlight. Visible to all.
+
+🗺️ **Google Maps** — Replaced Leaflet with instant Google Maps embed + per-activity links.
+
+🎨 **10 Themes** — Wes Anderson film palettes.
 
 ---
 
@@ -24,15 +32,16 @@ You describe your trip — destination, dates, group, budget, vibe — and the a
 
 | Page | What it covers |
 |------|---------------|
-| [Project Overview](Project-Overview) | Vision, goals, differentiator, roadmap |
-| [Architecture](Architecture) | Tech stack, folder structure, data flow, maps, multi-LLM |
-| [Data Model](Data-Model) | Full TypeScript types and entity relationships |
-| [Intake Flow](Intake-Flow) | The 6-step wizard — how it works and why |
-| [AI Itinerary Generation](AI-Itinerary-Generation) | GPT-4o prompt design, JSON schema, multi-LLM fallback |
-| [Theme System](Theme-System) | Wes Anderson color palettes, CSS variables, persistence |
+| [Project Overview](Project-Overview) | Vision, goals, differentiator |
+| [Architecture](Architecture) | Tech stack, folder structure, data flow |
+| [Data Model](Data-Model) | Full database schema + TypeScript types |
+| [Intake Flow](Intake-Flow) | The 7-step wizard |
+| [AI Itinerary Generation](AI-Itinerary-Generation) | Prompt design, JSON schema, multi-LLM fallback |
+| [Collaboration](Collaboration) | Voting, write-ins, booking, moments, real-time sync |
+| [Theme System](Theme-System) | Wes Anderson color palettes, CSS variables |
 | [PWA & Mobile](PWA-and-Mobile) | Viewport, safe areas, home screen install |
-| [Environment & Setup](Environment-and-Setup) | Local dev setup, env vars, Supabase config |
-| [Roadmap](Roadmap) | Phase 1–4 build plan with current status |
+| [Environment & Setup](Environment-and-Setup) | Local dev, env vars, Supabase, Vercel deploy |
+| [Roadmap](Roadmap) | Phase 1–5 build plan with current status |
 
 ---
 
@@ -42,25 +51,11 @@ You describe your trip — destination, dates, group, budget, vibe — and the a
 git clone https://github.com/ahelferthaus/trip-designer.git
 cd trip-designer
 npm install
-cp .env.example .env
-# Fill in your keys in .env (at least one LLM provider)
+# Create .env with your keys (see Environment & Setup)
 npm run dev
 ```
 
-Open [http://localhost:5173](http://localhost:5173) — resize to ~390px wide for iPhone viewport.
-
----
-
-## Try It Online
-
-Deploy to Vercel in 2 minutes:
-
-1. Fork this repo
-2. Import to [vercel.com](https://vercel.com)
-3. Add your API keys as environment variables
-4. Deploy
-
-See [Environment & Setup](Environment-and-Setup) for full details.
+Open [http://localhost:5173](http://localhost:5173).
 
 ---
 
@@ -68,16 +63,20 @@ See [Environment & Setup](Environment-and-Setup) for full details.
 
 | Feature | Status |
 |---------|--------|
-| AI itinerary generation | ✅ |
-| Multi-LLM fallback (GPT-4o/Claude/Gemini) | ✅ |
-| 10 color themes | ✅ |
-| Interactive map with route | ✅ |
-| Lodging & flights links | ✅ |
-| Activity booking links | ✅ |
+| AI itinerary generation (GPT-4o/Claude/Gemini) | ✅ |
+| 7-step intake wizard | ✅ |
+| Real-time collaborative voting | ✅ |
+| Write-in custom options | ✅ |
+| Book & lock options | ✅ |
+| Most Memorable Moment | ✅ |
+| User profiles + avatars | ✅ |
+| Persistent cloud trips | ✅ |
+| Travel partner presets | ✅ |
+| Email invitations | ✅ |
+| Google Maps integration | ✅ |
 | AI refinement | ✅ |
 | Hidden gems per day | ✅ |
-| Per-user selections | ✅ |
-| Real-time collaboration | ✅ |
-| Invite links | ✅ |
+| Lodging & flights links | ✅ |
+| 10 color themes | ✅ |
 | iOS-native design | ✅ |
 | PWA-ready | ✅ |

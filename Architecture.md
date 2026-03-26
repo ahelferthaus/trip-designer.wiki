@@ -2,208 +2,68 @@
 
 ## Tech Stack
 
-| Layer | Technology | Why |
-|-------|-----------|-----|
-| Framework | React 19 + TypeScript | Type safety, component model |
-| Build tool | Vite 8 | Fast HMR, modern ESM |
-| Styling | Tailwind CSS v4 | Utility-first, no runtime |
-| Routing | React Router v7 | Standard SPA routing |
-| State | React Context | Lightweight, no extra dep for Phase 1–2 |
-| Maps | Leaflet + react-leaflet + OpenStreetMap | Free, no API key, fully interactive |
-| AI | OpenAI GPT-4o (primary), Claude/Gemini (fallback) | Best structured JSON + redundancy |
-| Backend (Phase 3) | Supabase | Real-time, auth, Postgres — all in one |
-| Geocoding | Nominatim (OpenStreetMap) | Free, no key needed |
-| Deploy (planned) | Vercel | Zero-config, edge CDN |
+| Layer | Tech | Notes |
+|-------|------|-------|
+| Frontend | React 18 + TypeScript | Strict mode, no class components |
+| Build | Vite 8 | Fast HMR, optimized production builds |
+| Styling | Tailwind CSS v4 | Utility-first, CSS variable theming |
+| Router | React Router v7 | Client-side routing |
+| State | React Context | Lightweight stores (auth, trip, itinerary, theme) |
+| Maps | Google Maps Embed | No API key required, instant load |
+| AI | OpenAI GPT-4o / Claude / Gemini | Priority fallback chain |
+| Backend | Supabase | Postgres, Auth, Realtime, Edge Functions |
+| Hosting | Vercel | Serverless API routes for secure AI calls |
 
----
+## State Management
 
-## Folder Structure
+Four React Context stores:
 
-```
-trip-designer/
-├── public/
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   └── itinerary/
-│   │       └── ItineraryMap.tsx   # Interactive map (lazy-loaded)
-│   │
-│   ├── lib/
-│   │   ├── types.ts               # All TypeScript interfaces
-│   │   ├── themes.ts              # 10 Wes Anderson themes + iOS default
-│   │   ├── generateItinerary.ts   # GPT-4o prompt + structured JSON parser
-│   │   ├── refineItinerary.ts     # AI refinement (edit existing trip)
-│   │   ├── llmClient.ts           # Multi-LLM fallback client
-│   │   ├── geocode.ts             # Nominatim geocoding for maps
-│   │   ├── activityLinks.ts       # Category-specific booking links
-│   │   ├── lodgingLinks.ts        # Airbnb/VRBO/Hotels/Expedia links
-│   │   ├── tripStorage.ts         # LocalStorage CRUD for trips
-│   │   ├── userSession.ts         # Current user + per-user selections
-│   │   ├── supabase.ts            # Supabase client init
-│   │   └── supabaseTrips.ts       # Cloud trip CRUD + real-time subscriptions
-│   │
-│   ├── pages/
-│   │   ├── HomePage.tsx           # Landing + feature cards + nav buttons
-│   │   ├── IntakePage.tsx         # 6-step wizard
-│   │   ├── ItineraryPage.tsx      # Full itinerary + map + voting + refinement
-│   │   ├── TripsPage.tsx          # Saved trips list
-│   │   ├── JoinPage.tsx           # Join shared trip via invite code
-│   │   ├── ThemePage.tsx          # Color theme picker
-│   │   └── SettingsPage.tsx       # AI providers, passcode, theme link
-│   │
-│   ├── store/
-│   │   ├── tripStore.ts           # Intake form state
-│   │   ├── itineraryStore.ts      # Generated itinerary + loading/error
-│   │   └── themeStore.ts          # Active theme + CSS variable injection
-│   │
-│   └── App.tsx                    # Router + providers
-│
-├── supabase/
-│   └── schema.sql                 # Postgres schema for cloud trips
-│
-├── .env                           # Local keys — gitignored
-├── .env.example                   # Key template — committed
-├── index.html                     # PWA meta tags, viewport-fit=cover
-├── vite.config.ts                 # Vite + Tailwind v4 plugin
-├── vercel.json                    # SPA rewrites for Vercel
-└── tsconfig.app.json              # strict TypeScript config
-```
-
----
+- **authStore** — Supabase auth user + user profile. Fetches/creates profile on auth state change.
+- **tripStore** — Intake form state (destination, dates, group, budget, vibes, notes).
+- **itineraryStore** — Generated itinerary + cloud trip info. Auto-saves to localStorage.
+- **themeStore** — Active theme. Sets CSS custom properties on `<html>`.
 
 ## Data Flow
 
+### Authenticated User
 ```
-User fills intake wizard
-        ↓
-IntakePage collects IntakeFormData
-        ↓
-"Build my trip" → navigate to /itinerary immediately
-        ↓
-generateItinerary(form) called in background (via llmClient with fallback)
-        ↓
-LLM returns structured JSON (Trip → Days → Slots → Options)
-        ↓
-itineraryStore.setItinerary(result) + geocode for map markers
-        ↓
-ItineraryPage re-renders with real data
-        ↓
-Auto-save to localStorage AND Supabase (if configured)
-        ↓
-User selects activities → saves per-user selections
-        ↓
-If Supabase cloud: real-time sync across all connected users
+localStorage (cache) + Supabase (source of truth)
+↕ merge on load via loadMergedTrips()
+↕ migrate orphaned local trips on first login
 ```
 
----
-
-## Provider Tree
-
+### Anonymous User
 ```
-<ThemeProvider>           ← CSS variables, localStorage
-  <TripStoreProvider>     ← Intake form state
-    <ItineraryStoreProvider>  ← Generated itinerary + loading/error
-      <BrowserRouter>
-        <Routes />
-      </BrowserRouter>
-    </ItineraryStoreProvider>
-  </TripStoreProvider>
-</ThemeProvider>
+localStorage only (no account needed)
 ```
 
----
-
-## Theme System (CSS Variables)
-
-All colors are injected as CSS custom properties on `document.documentElement` when the theme changes:
-
+### Real-time Collaboration
 ```
---td-bg          Page background
---td-card        Card/surface background
---td-accent      Primary action color (buttons, checkmarks, progress)
---td-accent-text Text on accent color
---td-label       Primary text
---td-secondary   Secondary/muted text
---td-separator   Dividers and borders
---td-fill        Inactive fills (disabled states, progress track)
---td-nav-bg      Navigation bar background
+User action → Supabase table upsert → Realtime broadcast → all clients refresh
 ```
 
-Components use inline styles: `style={{ color: "var(--td-label)" }}`
-
-No Tailwind color classes for theme-sensitive elements — this ensures instant repainting.
-
----
-
-## Map Architecture
-
-**Library**: Leaflet + react-leaflet + OpenStreetMap tiles
-
-**Why not Google Maps?**
-- Google Maps JS API requires billing-enabled key
-- Leaflet is free, open-source, no key needed
-- Full touch zoom/pan on mobile
-- Custom numbered markers possible
-
-**Geocoding**: Nominatim (OpenStreetMap's free geocoder)
-- Rate limit: 1 request/second
-- Implemented with 300ms delay between requests + in-memory caching
-- Falls back gracefully if location not found
-
-**Lazy Loading**: 
-- Map component loaded via `React.lazy()` + `Suspense`
-- Leaflet bundle (~150KB) only downloaded when user taps "🗺️ Trip Map"
-- Keeps initial page load fast
-
-**Features**:
-- Numbered markers (1, 2, 3...) in day-specific colors
-- Dashed polyline connecting all stops in itinerary order
-- Popup on marker tap showing activity name
-- Auto-fits bounds to show all points
-
----
+Tables with real-time: `slot_selections`, `trip_custom_options`, `trip_moments`, `trip_booked_slots`
 
 ## Multi-LLM Fallback
 
-**Priority order**: GPT-4o → Claude → Gemini
+`llmClient.ts` tries providers in order: OpenAI GPT-4o → Anthropic Claude → Google Gemini.
 
-**Why**: 
-- OpenAI has best structured JSON output
-- Rate limits happen; redundancy keeps app working
-- Adrian already pays for Claude Max, Gemini Pro, ChatGPT Pro
+- On Vercel: uses server-side keys via `/api/generate` and `/api/refine`
+- Locally: uses `VITE_*` client-side keys as fallback
+- If one provider fails (rate limit, network), automatically tries the next
 
-**Implementation** (`src/lib/llmClient.ts`):
-- Tries each provider in sequence
-- Returns first successful response
-- Throws only if all fail
+## Maps Architecture
 
-**Usage**:
-- `generateItinerary()` and `refineItinerary()` both use `callLLM()`
-- No code changes needed to add/remove providers — just add/remove keys in `.env`
+Replaced Leaflet + Nominatim geocoding (slow, rate-limited) with:
 
----
+- **Google Maps Embed iframe** — Centered on destination, instant load, no API key
+- **Per-activity links** — Each activity links to Google Maps search
+- **Day filter pills** — Filter activities by day number
+- **Full route button** — Opens Google Maps Directions with waypoints
 
-## Real-Time Collaboration (Supabase)
+## Security
 
-**Tables**:
-- `trips` — cloud trip data + invite code
-- `trip_members` — who's joined
-- `slot_selections` — who picked what (upsert on each vote)
-
-**Subscriptions**:
-- `subscribeToSelections(tripId, callback)` — listens to postgres_changes on slot_selections
-- Callback re-fetches all selections and updates UI
-
-**Fallback**: If Supabase not configured (no URL/key), everything works locally via localStorage.
-
----
-
-## Performance Notes
-
-| Optimization | Why |
-|-------------|-----|
-| Lazy-loaded map | Leaflet is 150KB; only load if user opens map |
-| CSS variables | Instant theme switching, no class re-gen |
-| LocalStorage first | Works offline, zero latency |
-| Nominatim caching | Don't re-geocode same location twice |
-| Debounced geocoding | 300ms between requests respects rate limits |
+- AI API keys stored as Vercel environment variables (no `VITE_` prefix = server-side only)
+- Supabase anon key is safe to expose (RLS protects data)
+- User-scoped tables (profiles, partners) use `auth.uid()` RLS
+- Trip-scoped tables use public RLS (passcode protects access at the app level)

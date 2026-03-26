@@ -1,72 +1,65 @@
 # Intake Flow
 
-The intake wizard lives at `/intake` (`src/pages/IntakePage.tsx`). It's a 6-step linear flow that collects everything needed to generate an itinerary.
+The intake is a 7-step wizard that collects everything the AI needs to generate a personalized itinerary.
 
 ## Steps
 
-### Step 1 — Where to?
-**Field:** Free text destination  
-**Validation:** Non-empty string  
-**Why free text:** No Google Places API key needed for Phase 1. The destination name is passed directly to GPT-4o which knows geography well enough to generate location-specific activities. Google Places autocomplete is a Phase 2 addition.
+### Step 1: Where to?
+- Free-text destination input
+- Examples: "Florence, Italy", "Tokyo", "Amalfi Coast"
 
-### Step 2 — When?
-**Fields:** Start date, end date  
-**Validation:** Both set, end after start  
-**Output:** `start_date`, `end_date` (ISO strings), plus a computed "X-day trip" confirmation  
-**Note:** Day count is computed as `Math.round((end - start) / 86400000)` and passed to GPT-4o to calibrate how many days to generate.
+### Step 2: When?
+- Calendar picker for start and end dates
+- Shows calculated trip duration (e.g. "5-day trip")
 
-### Step 3 — Who's coming?
-**Fields:** List of group members — name, type (adult/child), age (if child)  
-**Validation:** At least 1 member  
-**Why it matters:** Group composition is injected into the AI prompt as natural language — `"2 adults, child age 8, child age 13"`. This meaningfully affects what activities are suggested (skip the wine bars if there are young kids).  
-**Interaction:** Add/remove rows, type selector per person, age field appears conditionally for children.
+### Step 3: Who's coming?
+- Add group members with name, type (adult/child), and age (for children)
+- **Group Preset Picker** (auth only): Load a saved partner group with one tap
+- Members pre-filled from the selected group
 
-### Step 4 — Budget
-**Fields:** Single selection — Budget 🎒 / Mid-range ✈️ / Splurge 🥂  
-**Validation:** One selected  
-**Design:** Full-width tappable rows (iOS-style). No number field by default — the level is sufficient for AI calibration. Optional explicit amount can be stored but isn't surfaced in Phase 1 UI.
+### Step 4: Budget
+- Three tiers: Budget / Mid-range / Splurge
+- Optional dollar amount + currency (USD, EUR, GBP, JPY, CAD, AUD)
+- Optional "per person" toggle
 
-### Step 5 — Vibe
-**Fields:** Multi-select chips, max 3  
-**Options:** Relaxed 🏖️ / Adventure 🧗 / Culture 🏛️ / Food & Drink 🍷 / Nightlife 🎵 / Nature 🏔️ / Family-friendly 👨‍👩‍👧 / Romance 💑  
-**Validation:** At least 1 selected  
-**Why max 3:** Prevents conflicting signals to the AI. A "Relaxed + Adventure + Nightlife" trip is incoherent. 3 is enough specificity without contradiction.
+### Step 5: Vibe
+- Pick up to 3 vibes: Relaxed, Adventure, Culture, Food & Drink, Nightlife, Nature, Family-friendly, Romance
+- Influences activity selection and tone
 
-### Step 6 — Anything else? (Optional)
-**Fields:** Must-haves textarea, Avoid textarea  
-**Validation:** None — fully optional  
-**Examples:**
-- Must-haves: "Must do the Uffizi. Need a beach day."
-- Avoid: "No overly touristy spots. No spicy food."  
-These are passed verbatim to GPT-4o as hard constraints.
+### Step 6: Anything else?
+- Must-haves ("Must do the Uffizi")
+- Avoid ("No overly touristy spots")
+- Dietary restrictions ("Vegetarian, nut allergy")
+- Mobility/accessibility ("Wheelchair accessible")
 
-## State Management
+### Step 7: Review
+- Summary of all selections
+- "Build my trip" button triggers AI generation
 
-Form state lives in `TripStoreContext` (`src/store/tripStore.ts`). Each step has a dedicated setter:
-- `setDestination(location)`
-- `setDates(start, end)`
-- `setGroupMembers(members[])`
-- `setBudget(level, amount?)`
-- `setVibes(vibes[])`
-- `setNotes(must_haves, avoid)`
+## Data Shape
 
-Local component state (`useState`) handles the group members list during editing — only committed to the store on "Continue" or final submit.
+```typescript
+interface IntakeFormData {
+  destination: Location | null;
+  start_date: string;
+  end_date: string;
+  group_members: GroupMember[];
+  budget_level: BudgetLevel | null;
+  budget_amount?: number;
+  budget_currency?: Currency;
+  budget_per_person?: boolean;
+  vibes: TripVibe[];
+  must_haves?: string;
+  avoid?: string;
+  dietary?: string;
+  mobility?: string;
+}
+```
 
-## Submit Flow
+## After Submit
 
-On "Build my trip 🚀":
-1. `store.setGroupMembers(members)` — flush local state to store
-2. `itineraryStore.setLoading(true)`
-3. `navigate("/itinerary")` — immediate redirect (user sees spinner)
-4. `generateItinerary(form)` — async GPT-4o call in background
-5. On success: `itineraryStore.setItinerary(result)` → page re-renders with data
-6. On failure: `itineraryStore.setError(message)` → error state with retry
-
-The navigate-first pattern means there's no blocking wait on the intake screen. The user sees the itinerary page loading rather than a frozen "Build my trip" button.
-
-## Navigation
-
-- Back button returns to previous step (or Home from step 1)
-- Progress bar fills proportionally with each step
-- Continue button disabled until step validation passes
-- Keyboard: Enter key advances on text input steps
+1. Navigate to `/itinerary` immediately (shows loading spinner)
+2. Call `generateItinerary(form)` — AI generates the full itinerary
+3. Save to localStorage via `saveTrip()`
+4. If Supabase configured + user authenticated: `saveCloudTrip()` with `user_id`
+5. Display the itinerary

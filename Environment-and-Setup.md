@@ -3,105 +3,93 @@
 ## Prerequisites
 
 - Node.js 18+
-- npm 9+
-- A Supabase account (free tier is fine for Phase 1–2)
-- An OpenAI API key with GPT-4o access
+- A Supabase project ([supabase.com](https://supabase.com), free tier works)
+- At least one AI API key
 
-## Local Setup
+## Local Development
 
 ```bash
-# Clone the repo
 git clone https://github.com/ahelferthaus/trip-designer.git
 cd trip-designer
-
-# Install dependencies
 npm install
-
-# Copy env template
-cp .env.example .env
 ```
 
-Open `.env` and fill in your keys (see below).
+Create `.env`:
+
+```env
+# Supabase
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_ANON_KEY=your-anon-key
+
+# AI providers (at least one required; priority: OpenAI > Claude > Gemini)
+VITE_OPENAI_API_KEY=sk-...
+VITE_ANTHROPIC_API_KEY=sk-ant-...
+VITE_GEMINI_API_KEY=AIza...
+```
 
 ```bash
-# Start dev server
 npm run dev
 ```
 
-App runs at [http://localhost:5173](http://localhost:5173).
+## Database Setup
 
-## Environment Variables
-
-All keys live in `.env` — this file is gitignored and never committed.
-
-```env
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key-here
-OPENAI_API_KEY=sk-...
-VITE_OPENAI_API_KEY=sk-...
+### Full schema (new project)
+Paste `supabase/schema.sql` into the Supabase SQL Editor, or:
+```bash
+psql $DATABASE_URL < supabase/schema.sql
 ```
 
-### Why two OpenAI keys?
-
-- `OPENAI_API_KEY` — used by server-side tooling (if any)
-- `VITE_OPENAI_API_KEY` — the Vite-prefixed version exposed to the browser bundle
-
-Vite only exposes variables prefixed with `VITE_` to client-side code. The OpenAI client in `src/lib/openai.ts` reads `import.meta.env.VITE_OPENAI_API_KEY`.
-
-> ⚠️ **Note:** Exposing an OpenAI key in a browser bundle means it's visible in the client. For production, route OpenAI calls through a backend (Supabase Edge Function or a simple API route). For local development and testing, this is fine.
-
-## Supabase Setup
-
-### Phase 1 (current)
-Supabase is wired up (client initialized) but not yet used. The database schema hasn't been created yet — all state is in-memory React Context.
-
-### Phase 3 (collab layer)
-You'll need to run the following in the Supabase SQL editor:
-
-```sql
--- Full schema coming in Phase 3 wiki page
--- Tables: trips, trip_days, activity_slots, activity_options,
---         votes, attendance, trip_members
+### Incremental migrations (existing project)
+```bash
+psql $DATABASE_URL < supabase/migrations/001_user_features.sql
+psql $DATABASE_URL < supabase/migrations/002_trip_extras.sql
 ```
 
-The Supabase project URL and anon key can be found in:
-**Supabase Dashboard → Project Settings → API**
+### What the migrations add
 
-## Build Commands
+**001_user_features.sql**:
+- `user_profiles` — display name, avatar
+- `travel_partners` — saved companions
+- `partner_groups` — named groups
+- `trip_invitations` — email invites
+- `user_id` column on `trips` and `trip_members`
+
+**002_trip_extras.sql**:
+- `trip_custom_options` — write-in activities
+- `trip_moments` — memorable moments
+- `trip_booked_slots` — booked/confirmed options
+- Realtime publication for all three
+
+## Vercel Deployment
 
 ```bash
-npm run dev       # Dev server with HMR
-npm run build     # Production build (TypeScript check + Vite bundle)
-npm run preview   # Preview production build locally
-npm run lint      # ESLint
+vercel --prod
 ```
 
-## TypeScript Config
+### Environment Variables on Vercel
 
-The project uses `verbatimModuleSyntax: true` (strict mode). This requires type-only imports to use `import type`:
+| Variable | Required | Notes |
+|----------|----------|-------|
+| `OPENAI_API_KEY` | Yes (one AI key) | Server-side, secure |
+| `ANTHROPIC_API_KEY` | Optional | Server-side fallback |
+| `GEMINI_API_KEY` | Optional | Server-side fallback |
+| `VITE_SUPABASE_URL` | Yes (for collab) | Safe to expose |
+| `VITE_SUPABASE_ANON_KEY` | Yes (for collab) | Safe to expose |
 
-```typescript
-// ✅ Correct
-import type { Trip } from "../lib/types";
-import { useTripStore } from "../store/tripStore";
+**Important**: Use `OPENAI_API_KEY` (no `VITE_` prefix) on Vercel. The `VITE_` prefix exposes keys to the browser. Server-side routes in `api/` access non-prefixed keys securely.
 
-// ❌ Wrong — will fail build
-import { Trip } from "../lib/types";
-```
+## Edge Functions
 
-## Deployment (Vercel — recommended)
+Deploy Supabase Edge Functions for email invitations:
 
 ```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# Deploy
-vercel
-
-# Set env vars in Vercel dashboard or via CLI:
-vercel env add VITE_SUPABASE_URL
-vercel env add VITE_SUPABASE_ANON_KEY
-vercel env add VITE_OPENAI_API_KEY
+supabase functions deploy send-trip-invite
 ```
 
-Vercel auto-detects Vite and sets the correct build command (`npm run build`) and output directory (`dist`).
+Set `SITE_URL` in Supabase function secrets to your Vercel URL.
+
+## Add to iPhone Home Screen
+
+1. Open the Vercel URL in Safari
+2. Tap **Share** → **Add to Home Screen**
+3. Launches full-screen like a native app
