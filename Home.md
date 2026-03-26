@@ -1,6 +1,6 @@
-# TripDesigner
+# VYBR
 
-**TripDesigner** is an AI-powered, collaborative trip planning web app built as a mobile-first Progressive Web App (PWA).
+**VYBR** is an AI-powered, collaborative trip planning web app built as a mobile-first Progressive Web App (PWA).
 
 You describe your trip — destination, dates, group, budget, vibe — and the app generates a complete day-by-day itinerary using GPT-4o. Each day has morning, afternoon, and evening slots with 2-3 options each. Your group joins via link, votes on favorites, writes in their own suggestions, books confirmed plans, and shares memorable moments — all synced in real-time.
 
@@ -41,7 +41,7 @@ You describe your trip — destination, dates, group, budget, vibe — and the a
 | [Theme System](Theme-System) | Wes Anderson color palettes, CSS variables |
 | [PWA & Mobile](PWA-and-Mobile) | Viewport, safe areas, home screen install |
 | [Environment & Setup](Environment-and-Setup) | Local dev, env vars, Supabase, Vercel deploy |
-| [TripVYBR Rebrand](TripVYBR-Rebrand) | App rename plan & files to update |
+| [VYBR Rebrand](VYBR-Rebrand) | App rename plan & files to update |
 | [Public Trips](Public-Trips) | Publishing, search, clone, reviews |
 | [Social Network](Social-Network) | Follows, feed, comments, likes, privacy |
 | [GPS Tracking](GPS-Tracking) | Recording, playback, elevation, animation |
@@ -52,8 +52,8 @@ You describe your trip — destination, dates, group, budget, vibe — and the a
 ## Quick Start
 
 ```bash
-git clone https://github.com/ahelferthaus/trip-designer.git
-cd trip-designer
+git clone https://github.com/ahelferthaus/vybr.git
+cd vybr
 npm install
 # Create .env with your keys (see Environment & Setup)
 npm run dev

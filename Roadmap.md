@@ -35,10 +35,10 @@
 - Email invitations with token auto-accept
 - Google Maps embed (replaced Leaflet + Nominatim)
 
-## Phase 5 🎯 — TripVYBR Rebrand + Public Trips
-*See [TripVYBR Rebrand](TripVYBR-Rebrand) and [Public Trips](Public-Trips)*
+## Phase 5 🎯 — VYBR Rebrand + Public Trips
+*See [VYBR Rebrand](VYBR-Rebrand) and [Public Trips](Public-Trips)*
 
-- Rename TripDesigner → **TripVYBR** across codebase
+- Rename VYBR → **VYBR** across codebase
 - Public trip publishing (opt-in "Publish" toggle)
 - Published trips table with searchable fields
 - `/explore` page: browse + search public trips with filters

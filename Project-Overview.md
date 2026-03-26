@@ -2,7 +2,7 @@
 
 ## Vision
 
-TripDesigner is an AI-powered collaborative trip planner that makes group travel planning effortless. Instead of endless group chats and shared spreadsheets, everyone gets a structured itinerary they can vote on, customize, and confirm together.
+VYBR is an AI-powered collaborative trip planner that makes group travel planning effortless. Instead of endless group chats and shared spreadsheets, everyone gets a structured itinerary they can vote on, customize, and confirm together.
 
 ## Goals
 
@@ -18,7 +18,7 @@ Most trip planners are either:
 - **Solo AI tools** that generate suggestions you can't collaborate on
 - **Group tools** (Wanderlog, TripIt) with no AI generation
 
-TripDesigner combines both: AI-generated itineraries + real-time group collaboration with voting, write-ins, and booking.
+VYBR combines both: AI-generated itineraries + real-time group collaboration with voting, write-ins, and booking.
 
 ## Current State (Phase 4 Complete)
 

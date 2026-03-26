@@ -1,6 +1,6 @@
 # Social Network
 
-The social layer turns TripVYBR from a planning tool into a travel community.
+The social layer turns VYBR from a planning tool into a travel community.
 
 ## Core Concepts
 
