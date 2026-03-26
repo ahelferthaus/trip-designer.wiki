@@ -45,7 +45,8 @@ You describe your trip — destination, dates, group, budget, vibe — and the a
 | [Public Trips](Public-Trips) | Publishing, search, clone, reviews |
 | [Social Network](Social-Network) | Follows, feed, comments, likes, privacy |
 | [GPS Tracking](GPS-Tracking) | Recording, playback, elevation, animation |
-| [Roadmap](Roadmap) | Phase 1–8 build plan with current status |
+| [Photos & HealthKit](Photos-and-HealthKit) | Per-activity photos, step tracking, fitness stats |
+| [Roadmap](Roadmap) | Phase 1–10 build plan with current status |
 
 ---
 

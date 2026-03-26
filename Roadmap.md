@@ -80,3 +80,25 @@
 - Elevation profile chart per day
 - Photo waypoints on GPS coordinates
 - Share preview as video/GIF (stretch)
+
+## Phase 9 — Per-Activity Photos
+*See [Photos & HealthKit](Photos-and-HealthKit)*
+
+- One photo per person per activity slot (camera or gallery)
+- Web: `<input type="file" accept="image/*" capture>` (works now)
+- Native: `@capacitor/camera` plugin (after Capacitor wrapper)
+- Supabase Storage bucket for photo uploads
+- Inline thumbnails on activity cards
+- Per-day photo strip + trip photo gallery
+- Photos visible in published public trips
+
+## Phase 10 — HealthKit & Fitness
+*See [Photos & HealthKit](Photos-and-HealthKit)*
+
+- Daily step count, distance, floors climbed via HealthKit (iOS)
+- Per-day stats card on itinerary ("12,847 steps · 8.2 km")
+- Trip total stats in summary
+- Group step leaderboard (fun competition)
+- Auto-sync on app open or midnight
+- Requires Capacitor iOS wrapper
+- Future: Google Fit for Android
