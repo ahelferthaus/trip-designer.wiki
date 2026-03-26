@@ -102,3 +102,22 @@
 - Auto-sync on app open or midnight
 - Requires Capacitor iOS wrapper
 - Future: Google Fit for Android
+
+## Phase 11 — Trip Movie & Photo Book
+*See [Trip Movie & Photo Book](Trip-Movie-and-Photo-Book)*
+
+- In-app trip video generator (Canvas + MediaRecorder API)
+- Auto-assembled from photos, locations, moments, map animations
+- Ken Burns effect, crossfade transitions, background music
+- Export as MP4/WebM, share via native share sheet
+- PDF photo book generator (jsPDF)
+- Day-by-day layout with photos, maps, moments, stats
+- Download as print-ready PDF
+
+## Phase 12 — Print Partner & Advanced Media
+*See [Trip Movie & Photo Book](Trip-Movie-and-Photo-Book)*
+
+- Direct print-on-demand integration (Blurb/Lulu API)
+- Order physical photo books from within the app
+- AI-generated narration for trip videos (text-to-speech)
+- Direct sharing to Instagram Reels / TikTok
