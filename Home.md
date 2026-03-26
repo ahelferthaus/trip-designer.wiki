@@ -41,7 +41,11 @@ You describe your trip — destination, dates, group, budget, vibe — and the a
 | [Theme System](Theme-System) | Wes Anderson color palettes, CSS variables |
 | [PWA & Mobile](PWA-and-Mobile) | Viewport, safe areas, home screen install |
 | [Environment & Setup](Environment-and-Setup) | Local dev, env vars, Supabase, Vercel deploy |
-| [Roadmap](Roadmap) | Phase 1–5 build plan with current status |
+| [TripVYBR Rebrand](TripVYBR-Rebrand) | App rename plan & files to update |
+| [Public Trips](Public-Trips) | Publishing, search, clone, reviews |
+| [Social Network](Social-Network) | Follows, feed, comments, likes, privacy |
+| [GPS Tracking](GPS-Tracking) | Recording, playback, elevation, animation |
+| [Roadmap](Roadmap) | Phase 1–8 build plan with current status |
 
 ---
 

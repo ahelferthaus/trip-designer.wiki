@@ -34,15 +34,49 @@
 - Most Memorable Moment per person
 - Email invitations with token auto-accept
 - Google Maps embed (replaced Leaflet + Nominatim)
-- Fixed nav header visibility, category tab filtering
-- Voter avatar bubbles showing immediately
 
-## Phase 5 🎯 — iOS Native Wrapper + Polish
-- Capacitor iOS wrapper for App Store
-- Camera integration for trip photos
-- HealthKit step counter integration
-- Post-trip memory book / PDF export
-- Push notifications for trip updates
-- Offline mode with sync-on-reconnect
-- Split itineraries (different plans for subgroups, reunite for dinner)
-- Conflict detection (two people booked different options)
+## Phase 5 🎯 — TripVYBR Rebrand + Public Trips
+*See [TripVYBR Rebrand](TripVYBR-Rebrand) and [Public Trips](Public-Trips)*
+
+- Rename TripDesigner → **TripVYBR** across codebase
+- Public trip publishing (opt-in "Publish" toggle)
+- Published trips table with searchable fields
+- `/explore` page: browse + search public trips with filters
+- "Clone this trip" to fork a public itinerary
+- Trip ratings + reviews
+- Supabase full-text search index
+- Public trip detail page (read-only view)
+
+## Phase 6 — Social Network
+*See [Social Network](Social-Network)*
+
+- Follow system (one-way follows, follow requests for private accounts)
+- User public profiles (bio, trip count, follower/following counts)
+- Activity feed: see friends' published trips, bookings, moments
+- Comments on trips (threaded, one level deep)
+- Like/react to published trips
+- Privacy controls: public / friends-only / private per trip
+- Profile pages with trip gallery
+- `/feed`, `/profile/:id`, `/followers` pages
+
+## Phase 7 — GPS Trip Logging
+*See [GPS Tracking](GPS-Tracking)*
+
+- Foreground GPS tracking via browser Geolocation API (works in PWA)
+- Trip recording: start/pause/stop, store polyline as GeoJSON
+- Per-day GPS tracks in `trip_gps_tracks` table
+- Stats: distance walked, elevation, duration
+- Live polyline on map during recording
+- Capacitor iOS wrapper for background GPS
+- Manual GPX file import
+
+## Phase 8 — Trip Preview & Animation
+*See [GPS Tracking](GPS-Tracking#trip-preview-animation)*
+
+- Google Maps JavaScript API integration (requires API key)
+- Animated trip preview: polyline draws day-by-day with moving dot
+- Playback controls: play/pause, speed, day selector
+- AllTrails-style day cards with mini-map + stats
+- Elevation profile chart per day
+- Photo waypoints on GPS coordinates
+- Share preview as video/GIF (stretch)
