@@ -60,3 +60,23 @@
 ## UI Direction
 Target aesthetic: Polarsteps meets Instagram meets Apple Maps.
 Premium, cinematic, photo-forward. Mapbox overhaul planned when token available.
+
+### Phase 23 — Bucket List
+- Save/bookmark trips from Explore page
+- Bucket list page showing all saved trips
+- Organize by category, priority, or date
+- Share bucket list with friends
+
+### Phase 24 — Loco Local (Staycation Planner)
+- Location-aware weekend itinerary generator
+- Uses Mapbox proximity search for nearby attractions
+- Integrates local events APIs (farmers markets, concerts, festivals)
+- "Make this weekend a staycation" one-tap planner
+- Radius-based search (configurable miles)
+- Requires Mapbox token + events API integration
+
+### Phase 25 — Booking Connectors
+- OpenTable for restaurant reservations
+- Viator/GetYourGuide for tours/activities
+- Ticketmaster for events
+- "Book it" button per activity with deep links
