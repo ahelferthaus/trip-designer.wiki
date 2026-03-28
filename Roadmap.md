@@ -1,75 +1,62 @@
 # Roadmap
 
-## Phase 1 ✅ — Core AI + Mobile UI
-- AI itinerary generation, 7-step intake, mobile-first design
+## Completed
 
-## Phase 2 ✅ — Links, Refinement, Maps
-- Booking links, AI refinement, hidden gems, maps
+| Phase | What |
+|-------|------|
+| 1 | Core AI + mobile UI |
+| 2 | Booking links, AI refinement, maps |
+| 3 | Supabase collab, real-time voting |
+| 4 | User profiles, persistent trips, write-ins, booking |
+| 5 | VYBR rebrand, public trips, search, clone |
+| 6 | Social network (follows, feed, comments, likes) |
+| 7 | Mapbox satellite hero map + route visualization |
+| 8 | Per-activity photos |
+| 9 | Photo books (PDF + Lulu print ordering) |
+| 10 | Postcards (email/SMS/Thanks.io) |
+| 11 | Trip movie generator (Canvas + MediaRecorder) |
+| 12 | UI motion system (scroll-reveal, animations) |
+| 13 | Travel themes (13 types including college tours) |
+| 14 | 52+ seed trips (soccer, family, ski, college, budget, luxury) |
+| 15 | Marketing landing page + vybrtravel.com live |
+| 16 | Cloudflare DNS/CDN/WAF protection |
+| 17 | Category filters, autofill search, API key tester |
 
-## Phase 3 ✅ — Collaboration
-- Supabase backend, real-time voting, invite links
+## Next Up
 
-## Phase 4 ✅ — Profiles, Persistence, Write-ins, Booking
-- User profiles, persistent trips, partner presets, write-ins, booking, email invites
-
-## Phase 5 ✅ — VYBR Rebrand + Public Trips
-- App renamed to VYBR, public trip publishing, search, clone, reviews
-
-## Phase 6 ✅ — Social Network
-- Follows, activity feed, comments, likes, public profiles
-
-## Phase 7 ✅ — Mapbox Integration
-- Satellite hero map, route visualization, numbered markers, day filters
-- Interactive detailed map with fly-to, activity popups
-- Google Maps fallback when no token
-
-## Phase 8 ✅ — Per-Activity Photos
-- One photo per person per slot, camera/gallery upload
-- Supabase Storage, inline thumbnails, fullscreen lightbox
-
-## Phase 9 ✅ — Photo Books
-- Auto-generate from trip data (cover, title, overview, map, days, stats)
-- 2 templates (Minimal Luxury, Family Scrapbook)
-- Page editor with thumbnail navigation
-- PDF export (jsPDF + html2canvas)
-- Lulu print ordering with shipping address flow
-
-## Phase 10 ✅ — Postcards
-- 7-step composer (photo, message, style, delivery, recipient, preview, sent)
-- 3 templates (Minimal, Vintage, Family)
-- Email (mailto fallback), SMS (native app), physical print (Lob API)
-
-## Phase 11 ✅ — Trip Movie Generator
-- Auto-creates video from trip photos + itinerary + moments + stats
-- Ken Burns zoom/pan, gradient overlays, text fade-in
-- Canvas + MediaRecorder, 1080x1920 (9:16 vertical)
-- Share via Web Share API, download as WebM
-
-## Phase 12 ✅ — UI Motion System
-- Scroll-reveal animations (IntersectionObserver)
-- Page enter transitions, breathing hero photos
-- Spring-back buttons, gradient shimmer, 3D tilt hover
-- Stagger delays, count-pop, parallax utilities
-
-## Phase 13 🎯 — Capacitor iOS Shell
+### Phase 18 — Capacitor iOS Shell
 - Native iOS wrapper for App Store
 - Camera integration via @capacitor/camera
 - Background GPS tracking
 - HealthKit steps integration
 - Push notifications
 
-## Phase 14 — GPS Trip Logging
+### Phase 19 — Booking Connectors
+- OpenTable integration for restaurant reservations
+- Viator/GetYourGuide for tour/activity booking
+- Ticketmaster for events
+- Google/Apple Maps deep links for directions
+- "Book it" button per activity that opens the right service
+
+### Phase 20 — GPS Trip Logging
 - Foreground GPS recording (browser Geolocation API)
 - Background GPS (Capacitor plugin)
-- GeoJSON polyline storage, distance/elevation stats
+- GeoJSON polyline storage
+- Distance/elevation stats
 - Trip replay animation with Mapbox
 
-## Phase 15 — Advanced Media
+### Phase 21 — Advanced Media
 - Trip replay animation (route draws itself, photos appear)
-- Direct print partner integration improvements
 - AI-generated narration for trip videos
 - Snapchat sharing via Snap Kit
+- Direct sharing to Instagram Reels / TikTok
+
+### Phase 22 — Monetization
+- Premium tier (more AI generations, print discounts)
+- College tour premium features
+- Affiliate links for bookings
+- Photo book/postcard revenue share
 
 ## UI Direction
 Target aesthetic: Polarsteps meets Instagram meets Apple Maps.
-Premium, cinematic, photo-forward. Not gamified, not flashy.
+Premium, cinematic, photo-forward. Mapbox overhaul planned when token available.
